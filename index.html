@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salt Production Calculator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap');
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html{
+            font-size: 62.5%;
+        }
+
+        body{
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: url("https://carbonneutral.tours/wp-content/uploads/2022/12/895556.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+            background-color: rgb(0, 0, 0);
+            color: #5063f7;
+        }
+
+        header{
+            margin-top: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 9%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid rgba(80, 99, 247, 0.3);
+        }
+
+        .logo{
+            font-size: 3rem;
+            color: #5063f7;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.5s ease;
+        }
+
+        .logo:hover{
+            transform: scale(1.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 120px auto 50px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(80, 99, 247, 0.3);
+            border: 1px solid rgba(80, 99, 247, 0.2);
+            overflow: hidden;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, rgba(80, 99, 247, 0.9), rgba(80, 99, 247, 0.7));
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header-section p {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .formula-display {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .input-group {
+            background: rgba(80, 99, 247, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(80, 99, 247, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .input-group h3 {
+            color: #5063f7;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .form-row {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.4rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(80, 99, 247, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: #5063f7;
+            background: rgba(80, 99, 247, 0.2);
+            box-shadow: 0 0 20px rgba(80, 99, 247, 0.4);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        option {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .calc-btn {
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #5063f7, #4056e6);
+            color: white;
+            border-radius: 15px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calc-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(80, 99, 247, 0.5);
+            background: linear-gradient(135deg, #4056e6, #3045d5);
+        }
+
+        .calc-btn.clicked {
+            animation: clickPop 0.4s ease;
+        }
+
+        @keyframes clickPop {
+            0% { transform: scale(1) translateY(0); }
+            25% { transform: scale(0.95) translateY(2px); }
+            50% { transform: scale(1.05) translateY(-5px); }
+            100% { transform: scale(1) translateY(-3px); }
+        }
+
+        .result {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(80, 99, 247, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(80, 99, 247, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .result h2 {
+            color: #5063f7;
+            margin-bottom: 25px;
+            font-size: 2.4rem;
+            text-align: center;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(80, 99, 247, 0.2);
+            font-size: 1.4rem;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #5063f7;
+            background: rgba(80, 99, 247, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .result-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .result-value {
+            color: white;
+            font-weight: 600;
+        }
+
+        .calculation-info {
+            background: rgba(80, 99, 247, 0.15);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            border-left: 4px solid #5063f7;
+        }
+
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ffc107;
+            font-size: 1.4rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 120px 20px 50px;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-section h1 {
+                font-size: 2.8rem;
+            }
+
+            .header-section p {
+                font-size: 1.6rem;
+            }
+
+            .formula-display {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">🧂 Salt Production</a>
+    </header>
+
+    <div class="container">
+        <div class="header-section">
+            <h1>Advanced salt production machine</h1>
+            <p>Use the intrigue formula for maximum accuracy.</p>
+            <div class="formula-display">
+                S<sub>total</sub> = ∬<sub>R</sub> S<sub>rate</sub>(W(x,y)) · D<sub>ideal</sub> / D[W(x,y), V(x,y), T(x,y)] dxdy
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="warning">
+                ⚠️ <strong>NOTE:</strong> The calculation results are an estimate of scientific principles. Real products may be different from the real environment.
+            </div>
+            
+            <div class="input-grid">
+                <div class="input-group">
+                    <h3>🌊 Salt Pond Information</h3>
+                    <div class="form-row">
+                        <label for="pondArea">Salt Pond Area (Square Meter)</label>
+                        <input type="number" id="pondArea" step="0.1" min="1" placeholder="EX.1000">
+                    </div>
+                    <div class="form-row">
+                        <label for="waterDepth">Salt Water Depth (Cm)</label>
+                        <input type="number" id="waterDepth" min="1" max="50" value="10" placeholder="5-50">
+                    </div>
+                    <div class="form-row">
+                        <label for="salinity">Salinity (ppt)</label>
+                        <input type="number" id="salinity" min="20" max="300" value="150" placeholder="20-300">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <h3>☀️ Weather</h3>
+                    <div class="form-row">
+                        <label for="weather">Overall Weather</label>
+                        <select id="weather">
+                            <option value="intense Sunlight">intense Sunlight (Temperature > 38°C)</option>
+                            <option value="Good Sunlight" selected>Good Sunlight (Temperature 32-38°C)</option>
+                            <option value="Moderate Sunlight">Moderate Sunlight (Temperature 28-32°C)</option>
+                            <option value="Cloudy">Cloudy (Temperature < 28°C)</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="humidity">Relative Humidity  (%)</label>
+                        <input type="number" id="humidity" min="30" max="90" value="60" placeholder="30-90">
+                    </div>
+                    <div class="form-row">
+                        <label for="windSpeed">Wind Speed (Km./Hr.)</label>
+                        <input type="number" id="windSpeed" min="0" max="50" value="15" placeholder="0-50">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <h3>📅 Period</h3>
+                    <div class="form-row">
+                        <label for="startDate">Start Day</label>
+                        <input type="date" id="startDate">
+                    </div>
+                    <div class="form-row">
+                        <label for="productionDays">Production Period (Day)</label>
+                        <input type="number" id="productionDays" min="7" max="60" value="14" placeholder="7-60">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <h3>⚙️ Advanced Settings</h3>
+                    <div class="form-row">
+                        <label for="pondType">Pond Type</label>
+                        <select id="pondType">
+                           <option value="Soil Pond" selected>Soil Pond</option>
+                           <option value="Canvas Pond">Canvas Pond</Canvas></option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="gridResolution">Calculation Resolution</label>
+                        <select id="gridResolution">
+                            <option value="15">Low (15×15 point)</option>
+                            <option value="25" selected>Medium (25×25 Point)</option>
+                            <option value="40">High (40×40 )</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="dideal">D<sub>ideal</sub> (Reference)</label>
+                        <input type="number" id="dideal" value="100" min="50" max="200" placeholder="50-200">
+                    </div>
+                </div>
+            </div>
+            
+            <button class="calc-btn" id="calcBtn">🧮 CALCULATE SALT PRODUCTION</button>
+            
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', calculateSaltProduction);
+
+        // ตั้งค่าวันที่เริ่มต้นเป็นวันนี้
+        document.getElementById('startDate').valueAsDate = new Date();
+
+        function calculateSaltProduction() {
+            const pondArea = parseFloat(document.getElementById('pondArea').value) || 0;
+            const waterDepth = parseFloat(document.getElementById('waterDepth').value) || 10;
+            const salinity = parseFloat(document.getElementById('salinity').value) || 150;
+            const startDateValue = document.getElementById('startDate').value;
+            const weather = document.getElementById('weather').value;
+            const humidity = parseFloat(document.getElementById('humidity').value) || 60;
+            const windSpeed = parseFloat(document.getElementById('windSpeed').value) || 15;
+            const productionDays = parseInt(document.getElementById('productionDays').value) || 14;
+            const pondType = document.getElementById('pondType').value;
+            const gridResolution = parseInt(document.getElementById('gridResolution').value) || 25;
+            const dideal = parseFloat(document.getElementById('dideal').value) || 100;
+
+            // เพิ่ม animation
+            const calcBtn = document.getElementById('calcBtn');
+            calcBtn.classList.add('clicked');
+            setTimeout(() => calcBtn.classList.remove('clicked'), 400);
+
+            if (!startDateValue) {
+                return showResult('❌ Please select a start date');
+            }
+            if (pondArea <= 0) {
+                return showResult('❌ Please enter a valid salt pond area');
+            }
+
+            // คำนวณด้วยสูตร Integration
+            const result = calculateSaltIntegration(
+                pondArea, waterDepth, salinity, weather, humidity, windSpeed,
+                productionDays, pondType, gridResolution, dideal
+            );
+
+            // คำนวณวันที่เสร็จ
+            const start = new Date(startDateValue);
+            const endDate = new Date(start);
+            endDate.setDate(start.getDate() + productionDays);
+
+            // แสดงผล
+            showResult(`
+                <h2>📊 Calculation of salt Production</h2>
+                <div class="result-item">
+                    <span class="result-label">📅 Day Start:</span>
+                    <span class="result-value">${formatDate(start)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">⏱️ Production Period:</span>
+                    <span class="result-value">${productionDays} Day</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">🗓️ The Date That Is Expected To Be Completed:</span>
+                    <span class="result-value">${formatDate(endDate)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">🌊 Salt Water Volume :</span>
+                    <span class="result-value">${result.waterVolume.toLocaleString()} L</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">🧂 Average Evaporation Rate:</span>
+                    <span class="result-value">${result.avgEvapRate.toFixed(2)} L/Square Meter/Day</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">📈 Efficiency:</span>
+                    <span class="result-value">${(result.efficiency * 100).toFixed(1)}%</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">🎯 Total Salt Products:</span>
+                    <span class="result-value">${result.totalSalt.toLocaleString()} Kilogram</span>
+                </div>
+                
+                <div class="calculation-info">
+                    <strong>📋 Calculation detail Integration:</strong><br>
+                    • Use Numerical Integration ${gridResolution}×${gridResolution} point<br>
+                    • Consider The Variation Of Temperature T(x,y), Moisture W(x,y), Wind V(x,y)<br>
+                    • Weather: ${weather}, Moisture: ${humidity}%, Wind: ${windSpeed} Km./Hr.<br>
+                    • Pond Types: ${pondType}, Salinity: ${salinity} ppt<br>
+                    • Value D<sub>ideal</sub>: ${dideal}
+                </div>
+            `);
+        }
+
+        /**
+         * ฟังก์ชันคำนวณการผลิตเกลือด้วยสูตร Integration
+         * S_total = ∬_R S_rate(W(x,y)) * D_ideal / D[W(x,y), V(x,y), T(x,y)] dxdy
+         */
+        function calculateSaltIntegration(area, depth, salinity, weather, humidity, windSpeed, days, pondType, gridRes, dideal) {
+            // กำหนดค่าพื้นฐานตามสภาพอากาศ
+            let baseEvapRate, avgTemp;
+            switch (weather) {
+                case 'Bright Sunlight':
+                    baseEvapRate = 12; avgTemp = 40; break;
+                case 'Good Sunlight':
+                    baseEvapRate = 8; avgTemp = 35; break;
+                case 'Moderate Sunlight':
+                    baseEvapRate = 5; avgTemp = 30; break;
+                case 'Cloudy':
+                    baseEvapRate = 3; avgTemp = 26; break;
+                default:
+                    baseEvapRate = 8; avgTemp = 35;
+            }
+
+            // ปัจจัยประเภทบ่อ
+            const pondFactor = getPondFactor(pondType);
+            
+            // คำนวณปริมาณน้ำเกลือ
+            const waterVolume = area * depth * 10; // ลิตร
+
+            // การคำนวณ Integration แบบ Riemann Sum
+            let totalIntegral = 0;
+            const dx = 1.0 / gridRes;
+            const dy = 1.0 / gridRes;
+
+            // วนลูปผ่านทุกจุดในกริด
+            for (let i = 0; i < gridRes; i++) {
+                for (let j = 0; j < gridRes; j++) {
+                    const x = (i + 0.5) / gridRes;
+                    const y = (j + 0.5) / gridRes;
+
+                    // สร้างการแปรผันของสภาพแวดล้อม
+                    const tempLocal = createTemperatureVariation(avgTemp, x, y);
+                    const humidityLocal = createHumidityVariation(humidity, x, y);
+                    const windLocal = createWindVariation(windSpeed, x, y);
+
+                    // คำนวณ S_rate(W(x,y)) - อัตราการระเหยที่ขึ้นกับความชื้น
+                    const sRate = calculateSaltRate(baseEvapRate, humidityLocal, salinity, pondFactor);
+
+                    // คำนวณฟังก์ชัน D[W(x,y), V(x,y), T(x,y)]
+                    const D = calculateDFunction(humidityLocal, windLocal, tempLocal);
+
+                    // คำนวณค่า integrand: S_rate(W) * D_ideal / D[W,V,T]
+                    const integrandValue = sRate * (dideal / Math.max(D, 30));
+
+                    // รวมค่าในการ integrate
+                    totalIntegral += integrandValue * dx * dy;
+                }
+            }
+
+            // คำนวณผลลัพธ์
+            const avgEvapRate = totalIntegral;
+            const totalEvaporation = avgEvapRate * area * days; // ลิตร
+            const saltConcentration = salinity / 1000; // กก./ลิตร
+            const totalSalt = totalEvaporation * saltConcentration;
+            const efficiency = Math.min(1.0, totalIntegral / (baseEvapRate * pondFactor));
+
+            return {
+                waterVolume: Math.round(waterVolume),
+                avgEvapRate: avgEvapRate,
+                totalSalt: Math.round(totalSalt),
+                efficiency: efficiency
+            };
+        }
+
+        /**
+         * สร้างการแปรผันของอุณหภูมิ T(x,y)
+         */
+        function createTemperatureVariation(avgTemp, x, y) {
+            const variation = 4 * Math.sin(2 * Math.PI * x) * Math.cos(3 * Math.PI * y);
+            return avgTemp + variation;
+        }
+
+        /**
+         * สร้างการแปรผันของความชื้น W(x,y)
+         */
+        function createHumidityVariation(avgHumidity, x, y) {
+            const variation = 8 * Math.sin(2 * Math.PI * x) + 5 * Math.cos(3 * Math.PI * y);
+            return Math.max(30, Math.min(90, avgHumidity + variation));
+        }
+
+        /**
+         * สร้างการแปรผันของลม V(x,y)
+         */
+        function createWindVariation(avgWind, x, y) {
+            const variation = 6 * Math.cos(2 * Math.PI * y) + 3 * Math.sin(Math.PI * x);
+            return Math.max(0, avgWind + variation);
+        }
+
+        /**
+         * คำนวณอัตราการผลิตเกลือ S_rate(W(x,y))
+         */
+        function calculateSaltRate(baseRate, humidity, salinity, pondFactor) {
+            // ความชื้นต่ำ = การระเหยดี
+            const humidityEffect = (100 - humidity) / 100;
+            // ความเค็มสูง = เกลือมาก
+            const salinityEffect = Math.min(2.0, salinity / 100);
+            
+            return baseRate * humidityEffect * salinityEffect * pondFactor;
+        }
+
+        /**
+         * คำนวณฟังก์ชัน D[W(x,y), V(x,y), T(x,y)]
+         */
+        function calculateDFunction(humidity, windSpeed, temperature) {
+            // อุณหภูมิสูง = ดี
+            const tempFactor = 1 + Math.max(0, temperature - 25) / 50;
+            // ลมแรง = ช่วยการระเหย
+            const windFactor = 1 + Math.min(windSpeed, 30) / 100;
+            // ความชื้นต่ำ = ดี
+            const humidityFactor = 1 + (90 - humidity) / 200;
+            
+            return 50 + 40 * tempFactor * windFactor * Math.max(0.3, humidityFactor);
+        }
+
+        /**
+         * ปัจจัยประเภทบ่อ
+         */
+        function getPondFactor(pondType) {
+            const factors = {
+                'soil': 1.0,
+                'Canvas': 1.3,
+                
+            };
+            return factors[pondType] || 1.0;
+        }
+
+        function showResult(html) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = html;
+            resultDiv.className = 'result';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+150
+        function formatDate(date) {
+            return date.toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+    </script>
+</body>
+</html>
